@@ -9,11 +9,12 @@ Point de contrôle : séance du **17 février**. Les deux démos doivent tourner
 
 ## Démo 1 · GitHub Actions contre GitLab CI (Alex, avec Romain)
 
-- [ ] Pipeline GitHub Actions : installation, tests, analyse statique, analyse des dépendances, construction et scan de l’image (Alex)
-- [ ] Publication de l’image et déploiement sur `main` (Alex)
-- [ ] Le même pipeline sous GitLab CI (Alex, Romain)
-- [ ] Types de tests placés dans le pipeline et reliés aux attributs qualité (Alex)
-- [ ] Tableau forces / faiblesses / limites, avec ces critères en plus : **hébergement en Europe**, **sécurité intégrée**, **coût quand l’entreprise grandit** (Alex, Romain)
+- [x] Pipeline GitHub Actions écrit : installation, tests, secrets, analyse statique, dépendances, construction et scan de l’image (Alex) — à faire tourner
+- [x] Publication de l’image et déploiement sur Kind dans le pipeline, sur `main` (Alex) — à faire tourner
+- [x] Le même pipeline sous GitLab CI, sans le déploiement Kind (Alex) — à faire tourner
+- [x] Types de tests placés dans le pipeline et reliés aux attributs qualité (Alex) — [tests-dans-le-pipeline.md](../05-ci-cd/tests-dans-le-pipeline.md)
+- [ ] Remplir la [grille de comparaison](../05-ci-cd/comparaison-github-actions-gitlab-ci.md) avec ce qu’on observe : hébergement en Europe, sécurité intégrée, coût quand l’entreprise grandit (Alex, Romain)
+- [ ] Ajouter les tests d’accessibilité et de charge au pipeline (Alex)
 
 À garder en tête : GitHub stocke par défaut les données aux États-Unis, la résidence UE n’existe que dans l’offre Enterprise Cloud payante ; GitLab peut être auto-hébergé gratuitement en France et intègre SAST et détection de secrets dès l’offre gratuite. Si GitHub Actions reste le choix, il faut un plan de montée en charge (runners auto-hébergés, puis offre avec résidence UE).
 

@@ -11,7 +11,7 @@ Ce dépôt réunit toute la documentation du groupe. Le code de l’app de démo
 |---|---|---|---|
 | 0 · Lancement | jusqu’au 11 déc. 2026 | En cours | [phase-0](docs/phases/phase-0-lancement.md) |
 | 1 · Démarche et socle | jusqu’au 10 janv. | **Terminée côté Alex**, à valider à trois | [phase-1](docs/phases/phase-1-demarche-et-socle.md) |
-| 2 · Démos CI/CD et déploiement | 11 janv. → 16 févr. | À faire | [phase-2](docs/phases/phase-2-demos.md) |
+| 2 · Démos CI/CD et déploiement | 11 janv. → 16 févr. | **En cours** : pipelines écrits | [phase-2](docs/phases/phase-2-demos.md) |
 | 3 · Sécurité, schémas, support | 17 févr. → 17 mars | À faire | [phase-3](docs/phases/phase-3-securite-et-support.md) |
 | 4 · Répétitions et soutenance | 19 mars → 5 avril | À faire | [phase-4](docs/phases/phase-4-repetitions.md) |
 | 5 · Écrit individuel | avril → 10 mai | À faire | [phase-5](docs/phases/phase-5-ecrit-individuel.md) |
@@ -34,6 +34,7 @@ Dates lues dans l’agenda MAALSI A2 au 4 décembre 2026 ; plusieurs créneaux r
 | [`docs/02-demarche`](docs/02-demarche) | Attributs qualité, métiers et matrice RACI |
 | [`docs/03-schemas`](docs/03-schemas) | Cycle DevSecOps et architecture physique (`.drawio` modifiables + aperçus) |
 | [`docs/04-plateformes`](docs/04-plateformes) | Guides Kind et Coolify, grille de comparaison Coolify / Kubernetes |
+| [`docs/05-ci-cd`](docs/05-ci-cd) | Types de tests dans le pipeline, grille de comparaison GitHub Actions / GitLab CI |
 | [`docs/phases`](docs/phases) | Une fiche par phase : tâches, responsables, livrables |
 | [`scripts`](scripts) | `setup-pc3.sh` (installe et vérifie tout), `relance-pc3.sh` (relance après un redémarrage) |
 
