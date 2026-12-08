@@ -49,22 +49,29 @@ Les mêmes mesures et le test de bout en bout sur les deux brokers tournent auss
 | Relecture de l’historique | Non (sauf « Streams », extension récente) | **Oui**, pendant toute la rétention | Utile plus tard pour les recommandations (comportement de navigation) |
 | Garantie de livraison | Confirmations du broker + acquittement après traitement | Écriture confirmée par les répliques (acks) + position validée après traitement | Équivalent |
 | Exploitation | Un conteneur, console web intégrée, peu de réglages | JVM, réglages de partitions, de rétention et de réplication ; 3 nœuds conseillés en production | Avantage RabbitMQ pour une petite équipe |
-| Ressources | Voir mesures | Voir mesures | |
-| Démarrage à froid | Voir mesures | Voir mesures | |
-| Latence et débit | Voir mesures | Voir mesures | |
+| Ressources | 95 Mo de mémoire | 394 Mo de mémoire | Avantage RabbitMQ |
+| Démarrage à froid | 6 s | 9 s | Équivalent |
+| Latence et débit | 0,7 ms, 3 040 msg/s | 7,1 ms, 800 msg/s (envoi un par un) | Avantage RabbitMQ à notre échelle |
 | Offres managées en Europe | Oui | Oui (plus coûteuses) | |
 
 ## Mesures
 
-À remplir avec le fichier `mesures/bus-*.md` produit par `scripts/mesures-bus.sh` sur le Mac d’Alex, et avec celui du run GitHub.
+Run GitHub Actions « Comparaison des brokers » n°5 du 8 décembre 2026 (Linux x86_64, un nœud par broker), mesuré à travers l’interface commune du bus de l’app. Fichier brut : [`mesures/bus-20261208-1331.md`](mesures/bus-20261208-1331.md).
 
 | Critère | RabbitMQ | Kafka |
 |---|---|---|
-| Démarrage à froid jusqu’à « sain » | | |
-| Latence de bout en bout, médiane / p95 | | |
-| Débit en rafale, de bout en bout | | |
-| Mémoire après les mesures | | |
-| Taille de l’image | | |
+| Démarrage à froid jusqu’à « sain » | 6 s | 9 s |
+| Publication confirmée, médiane / p95 | 1,2 / 10,6 ms | 2,8 / 6,0 ms |
+| Latence de bout en bout, médiane / p95 / p99 | 0,7 / 4,1 / 42,4 ms | 7,1 / 14,5 / 21,7 ms |
+| Débit en rafale, de bout en bout | 3 040 msg/s | 800 msg/s |
+| Mémoire après les mesures | 95 Mo | 394 Mo |
+| Taille de l’image | 95 Mo | 204 Mo |
+
+Le même run vérifie aussi le parcours complet de l’app sur chaque broker : un objet proposé au troc déclenche la notification de Morgane, sur RabbitMQ comme sur Kafka.
+
+**Lecture** : RabbitMQ est dix fois plus réactif en médiane, quatre fois moins gourmand en mémoire et démarre plus vite. Kafka a une latence plus régulière (p99 plus bas) mais son débit est ici **sous-estimé** : notre adaptateur envoie et confirme chaque message un par un, alors que Kafka est conçu pour les regrouper par lots.
+
+Un piège découvert pendant la mise au point : un **nouveau groupe Kafka démarre à la fin du journal** et manque les messages publiés pendant les quelques instants où il fixe sa position. RabbitMQ, lui, garde les messages dans la file dès l’abonnement.
 
 ## Limites de la comparaison (à dire au jury)
 
