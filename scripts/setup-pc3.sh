@@ -43,10 +43,14 @@ do_kind() {
   kind get clusters 2>/dev/null | grep -qx pc3 || kind create cluster --config "$APP/deploy/kind-config.yaml" || { ko "création du cluster impossible"; return; }
   kubectl get nodes
   kind load docker-image "$IMAGE" --name pc3 && ok "image chargée dans le cluster" || { ko "chargement de l'image impossible (lance d'abord l'étape docker)"; return; }
-  kubectl apply -f "$APP/deploy/k8s/namespace.yaml" && kubectl apply -f "$APP/deploy/k8s/"
+  kubectl apply -f "$APP/deploy/k8s/namespace.yaml"
+  kubectl -n pc3 get secret rabbitmq >/dev/null 2>&1 || kubectl -n pc3 create secret generic rabbitmq \
+    --from-literal=utilisateur=pme --from-literal=mot-de-passe="$(openssl rand -hex 16)"
+  kubectl apply -f "$APP/deploy/k8s/"
+  kubectl -n pc3 rollout status deployment/rabbitmq --timeout=240s
   # même tag d'image après une reconstruction : on force le redémarrage des pods
-  kubectl -n pc3 rollout restart deployment/catalogue
-  if kubectl -n pc3 rollout status deployment/catalogue --timeout=120s; then
+  kubectl -n pc3 rollout restart deployment/catalogue deployment/worker
+  if kubectl -n pc3 rollout status deployment/catalogue --timeout=240s && kubectl -n pc3 rollout status deployment/worker --timeout=120s; then
     kubectl -n pc3 get pods -o wide
     sleep 2
     if curl -fsS http://localhost:8080/health; then echo; ok "app joignable sur http://localhost:8080"; else ko "app non joignable sur le port 8080"; fi

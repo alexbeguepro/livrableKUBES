@@ -17,7 +17,7 @@ Nous avons comparé, sur la même application et les mêmes étapes, deux outils
    - un client ou la réglementation exige que les données restent en Europe ;
    - l'équipe dépasse quelques développeurs et compte un administrateur capable d'exploiter un serveur ;
    - le coût des licences ou des minutes de CI par personne dépasse celui d'un serveur.
-4. **Coolify héberge la V1 ; Kubernetes est la cible** pour le festival, la V3 avec diffusion vidéo et la haute disponibilité. La même image Docker sert aux deux.
+4. ~~Coolify héberge la V1 ; Kubernetes est la cible.~~ **Remplacé par l'ADR-0003** : un DevOps est recruté et Kubernetes est utilisé dès la V1 ; Coolify reste l'environnement de démonstration et de recette légère.
 
 ## Raisons
 
