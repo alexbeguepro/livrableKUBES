@@ -1,10 +1,10 @@
 # Métiers clés et interactions — petitemaisonepouvante.com
 
-Version 1 (phase 1, décembre 2026), à valider par le groupe.
+Version 2 (8 décembre 2026) : recrutement du DevOps décidé ([ADR-0003](../adr/0003-kubernetes-des-la-v1-et-architecture.md)).
 
 ## En une phrase
 
-L'équipe IT réelle compte trois personnes (un architecte, deux développeurs) plus le technicien déjà en place. Plusieurs métiers sont donc **des rôles portés par la même personne**, et deux recrutements sont proposés : un profil DevOps et, à terme, un référent sécurité.
+L'équipe IT réelle compte trois personnes (un architecte, deux développeurs) plus le technicien déjà en place. Plusieurs métiers sont donc **des rôles portés par la même personne**. Le contexte autorisant de nouvelles embauches, **un DevOps / SRE est recruté dès la V1** pour exploiter Kubernetes ; un référent sécurité viendra ensuite (prestataire ou recrutement).
 
 ## Les métiers
 
@@ -13,7 +13,7 @@ L'équipe IT réelle compte trois personnes (un architecte, deux développeurs) 
 | **MOA / Product Owner** | Les fondateurs (direction métier) | Exprime les besoins, priorise le backlog, valide les livraisons en recette |
 | **Architecte logiciel** | L'architecte recruté (ex lead developer) | Choix d'architecture et de technologies, normes de code, revue des sujets structurants, garant des attributs de qualité |
 | **Développeur** | Les 2 développeurs juniors | Conçoit et code les fonctionnalités, écrit les tests unitaires et d'intégration, corrige les anomalies |
-| **DevOps / ingénieur plateforme** | Rôle partagé au départ (architecte + technicien), recrutement proposé | Pipeline CI/CD, plateforme d'hébergement, infrastructure décrite en code, supervision |
+| **DevOps / SRE** | **Recruté pour la V1** (ADR-0003), épaulé par le technicien | Cluster Kubernetes managé (nœuds, manifestes, secrets, réseau), pipeline CI/CD, supervision et alertes, sauvegardes, astreinte, puis GitLab auto-hébergé le jour de la bascule |
 | **Testeur / QA** | Rôle partagé (développeurs + MOA pour la recette) | Stratégie de tests, tests fonctionnels et de non-régression, recette avec la MOA |
 | **Référent sécurité** | L'architecte au départ, prestataire ou recrutement ensuite | Analyse de risques, règles de sécurité du pipeline, suivi des vulnérabilités, gestion des incidents |
 | **Exploitation / support** | Le technicien en place | Exploitation au quotidien, sauvegardes, premier niveau de support des magasins |

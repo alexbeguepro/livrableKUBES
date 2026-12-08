@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1010" viewBox="0 0 1400 1010" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B6470"/></marker></defs>
+<rect width="1400" height="1010" fill="#FFFFFF"/>
+<text x="40" y="31.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1F2328">Kubernetes managé : composants clés et partage des rôles (cible V1 de petitemaisonepouvante.com)</text>
+<rect x="40" y="90" width="190" height="80" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="135.0" y="116.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Pipeline CI/CD</text>
+<text x="135.0" y="132.0" font-size="12" text-anchor="middle" fill="#4A525C">publie l’image,</text>
+<text x="135.0" y="148.0" font-size="12" text-anchor="middle" fill="#4A525C">applique les manifestes</text>
+<rect x="40" y="190" width="190" height="80" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="135.0" y="216.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">DevOps</text>
+<text x="135.0" y="232.0" font-size="12" text-anchor="middle" fill="#4A525C">réglages, supervision,</text>
+<text x="135.0" y="248.0" font-size="12" text-anchor="middle" fill="#4A525C">interventions</text>
+<rect x="260" y="60" width="820" height="230" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="670.0" y="81.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1F2328">Control plane, géré par l’hébergeur (Kubernetes managé en Europe)</text>
+<rect x="280" y="100" width="180" height="90" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="370.0" y="131.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">API server</text>
+<text x="370.0" y="147.0" font-size="12" text-anchor="middle" fill="#4A525C">porte d’entrée unique,</text>
+<text x="370.0" y="163.0" font-size="12" text-anchor="middle" fill="#4A525C">vérifie les droits</text>
+<rect x="500" y="100" width="160" height="90" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="580.0" y="131.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">etcd</text>
+<text x="580.0" y="147.0" font-size="12" text-anchor="middle" fill="#4A525C">mémoire du cluster :</text>
+<text x="580.0" y="163.0" font-size="12" text-anchor="middle" fill="#4A525C">état voulu et réel</text>
+<rect x="690" y="100" width="170" height="90" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="775.0" y="131.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Scheduler</text>
+<text x="775.0" y="147.0" font-size="12" text-anchor="middle" fill="#4A525C">choisit le nœud</text>
+<text x="775.0" y="163.0" font-size="12" text-anchor="middle" fill="#4A525C">de chaque nouveau pod</text>
+<rect x="880" y="100" width="180" height="90" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="970.0" y="131.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Controller manager</text>
+<text x="970.0" y="147.0" font-size="12" text-anchor="middle" fill="#4A525C">ramène l’état réel</text>
+<text x="970.0" y="163.0" font-size="12" text-anchor="middle" fill="#4A525C">vers l’état voulu</text>
+<rect x="690" y="205" width="370" height="70" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="875.0" y="234.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Cloud controller manager</text>
+<text x="875.0" y="250.0" font-size="12" text-anchor="middle" fill="#4A525C">crée chez l’hébergeur répartiteur de charge et disques</text>
+<rect x="330" y="205" width="330" height="70" rx="8" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="495.0" y="234.0" font-size="12" text-anchor="middle" fill="#4A525C">Scheduler et controller manager</text>
+<text x="495.0" y="250.0" font-size="12" text-anchor="middle" fill="#4A525C">travaillent en passant par l’API server</text>
+<rect x="1110" y="60" width="260" height="150" rx="8" fill="#FFF7E8" stroke="#C98A1E" stroke-width="1.2"/>
+<text x="1240.0" y="97.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">L’hébergeur gère</text>
+<text x="1240.0" y="113.0" font-size="12" text-anchor="middle" fill="#4A525C">le control plane et etcd</text>
+<text x="1240.0" y="129.0" font-size="12" text-anchor="middle" fill="#4A525C">la sauvegarde d’etcd</text>
+<text x="1240.0" y="145.0" font-size="12" text-anchor="middle" fill="#4A525C">les mises à jour de Kubernetes</text>
+<text x="1240.0" y="161.0" font-size="12" text-anchor="middle" fill="#4A525C">les machines et le réseau physique</text>
+<text x="1240.0" y="177.0" font-size="12" text-anchor="middle" fill="#4A525C">la réparation des nœuds</text>
+<rect x="1110" y="230" width="260" height="150" rx="8" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="1"/>
+<text x="1120" y="250.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1F2328">Notre DevOps gère</text>
+<text x="1120" y="266.0" font-size="12" text-anchor="start" fill="#4A525C">• nombre et taille des nœuds</text>
+<text x="1120" y="282.0" font-size="12" text-anchor="start" fill="#4A525C">• manifestes, sondes, limites</text>
+<text x="1120" y="298.0" font-size="12" text-anchor="start" fill="#4A525C">• secrets et règles réseau</text>
+<text x="1120" y="314.0" font-size="12" text-anchor="start" fill="#4A525C">• supervision et alertes</text>
+<text x="1120" y="330.0" font-size="12" text-anchor="start" fill="#4A525C">• sauvegarde des données</text>
+<text x="1120" y="346.0" font-size="12" text-anchor="start" fill="#4A525C">• montée de version des nœuds</text>
+<text x="1120" y="362.0" font-size="12" text-anchor="start" fill="#4A525C">• droits d’accès au cluster</text>
+<rect x="40" y="330" width="1040" height="400" rx="8" fill="#EEF3F8" stroke="#3E6FA8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="560.0" y="351.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1F2328">Nœuds de travail : machines virtuelles louées, dimensionnées par notre DevOps</text>
+<rect x="60" y="370" width="310" height="310" rx="8" fill="#FFFFFF" stroke="#3E6FA8" stroke-width="1.5"/>
+<text x="215.0" y="391.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1F2328">Nœud 1</text>
+<rect x="70" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="140.0" y="414.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kubelet</text>
+<text x="140.0" y="430.0" font-size="12" text-anchor="middle" fill="#4A525C">ordres de l’API,</text>
+<text x="140.0" y="446.0" font-size="12" text-anchor="middle" fill="#4A525C">lance pods, sondes</text>
+<rect x="220" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="290.0" y="422.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kube-proxy</text>
+<text x="290.0" y="438.0" font-size="12" text-anchor="middle" fill="#4A525C">règles des Services</text>
+<rect x="70" y="466" width="290" height="36" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="215.0" y="486.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Runtime de conteneurs</text>
+<rect x="70" y="515" width="290" height="68" rx="8" fill="#E6EEF8" stroke="#3E6FA8" stroke-width="1.2"/>
+<text x="215.0" y="543.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Pod site</text>
+<text x="215.0" y="559.0" font-size="12" text-anchor="middle" fill="#4A525C">modules catalogue, troc…</text>
+<rect x="70" y="595" width="290" height="68" rx="8" fill="#E7F3EB" stroke="#3F8A5A" stroke-width="1.2"/>
+<text x="215.0" y="623.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Pod worker</text>
+<text x="215.0" y="639.0" font-size="12" text-anchor="middle" fill="#4A525C">traitements en différé</text>
+<rect x="385" y="370" width="310" height="310" rx="8" fill="#FFFFFF" stroke="#3E6FA8" stroke-width="1.5"/>
+<text x="540.0" y="391.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1F2328">Nœud 2</text>
+<rect x="395" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="465.0" y="414.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kubelet</text>
+<text x="465.0" y="430.0" font-size="12" text-anchor="middle" fill="#4A525C">ordres de l’API,</text>
+<text x="465.0" y="446.0" font-size="12" text-anchor="middle" fill="#4A525C">lance pods, sondes</text>
+<rect x="545" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="615.0" y="422.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kube-proxy</text>
+<text x="615.0" y="438.0" font-size="12" text-anchor="middle" fill="#4A525C">règles des Services</text>
+<rect x="395" y="466" width="290" height="36" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="540.0" y="486.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Runtime de conteneurs</text>
+<rect x="395" y="515" width="290" height="68" rx="8" fill="#E6EEF8" stroke="#3E6FA8" stroke-width="1.2"/>
+<text x="540.0" y="543.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Pod site</text>
+<text x="540.0" y="559.0" font-size="12" text-anchor="middle" fill="#4A525C">deuxième réplique</text>
+<rect x="395" y="595" width="290" height="68" rx="8" fill="#FBEDE4" stroke="#B5562A" stroke-width="1.2"/>
+<text x="540.0" y="623.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Pod RabbitMQ</text>
+<text x="540.0" y="639.0" font-size="12" text-anchor="middle" fill="#4A525C">bus d’événements</text>
+<rect x="710" y="370" width="310" height="310" rx="8" fill="#FFFFFF" stroke="#3E6FA8" stroke-width="1.5"/>
+<text x="865.0" y="391.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#1F2328">Nœud 3</text>
+<rect x="720" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="790.0" y="414.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kubelet</text>
+<text x="790.0" y="430.0" font-size="12" text-anchor="middle" fill="#4A525C">ordres de l’API,</text>
+<text x="790.0" y="446.0" font-size="12" text-anchor="middle" fill="#4A525C">lance pods, sondes</text>
+<rect x="870" y="400" width="140" height="56" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="940.0" y="422.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">kube-proxy</text>
+<text x="940.0" y="438.0" font-size="12" text-anchor="middle" fill="#4A525C">règles des Services</text>
+<rect x="720" y="466" width="290" height="36" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="865.0" y="486.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Runtime de conteneurs</text>
+<rect x="720" y="515" width="290" height="68" rx="8" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="865.0" y="543.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Place libre</text>
+<text x="865.0" y="559.0" font-size="12" text-anchor="middle" fill="#4A525C">de 2 à 6 pods site en secondes</text>
+<rect x="720" y="595" width="290" height="68" rx="8" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="865.0" y="623.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Place de secours</text>
+<text x="865.0" y="639.0" font-size="12" text-anchor="middle" fill="#4A525C">reprend les pods d’un nœud en panne</text>
+<rect x="40" y="760" width="170" height="70" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="125.0" y="781.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Internautes</text>
+<text x="125.0" y="797.0" font-size="12" text-anchor="middle" fill="#4A525C">site public</text>
+<text x="125.0" y="813.0" font-size="12" text-anchor="middle" fill="#4A525C">et espace client</text>
+<rect x="250" y="760" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="365.0" y="781.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Ingress + répartiteur</text>
+<text x="365.0" y="797.0" font-size="12" text-anchor="middle" fill="#4A525C">entrée HTTPS, créé par</text>
+<text x="365.0" y="813.0" font-size="12" text-anchor="middle" fill="#4A525C">le cloud controller</text>
+<rect x="520" y="760" width="230" height="70" rx="8" fill="#FFFFFF" stroke="#5B6470" stroke-width="1.2"/>
+<text x="635.0" y="781.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Service « catalogue »</text>
+<text x="635.0" y="797.0" font-size="12" text-anchor="middle" fill="#4A525C">adresse stable, répartit</text>
+<text x="635.0" y="813.0" font-size="12" text-anchor="middle" fill="#4A525C">entre les pods site</text>
+<rect x="790" y="760" width="130" height="70" rx="8" fill="#F1ECF7" stroke="#6B4E99" stroke-width="1.2"/>
+<text x="855.0" y="781.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Secrets</text>
+<text x="855.0" y="797.0" font-size="12" text-anchor="middle" fill="#4A525C">mot de passe</text>
+<text x="855.0" y="813.0" font-size="12" text-anchor="middle" fill="#4A525C">RabbitMQ</text>
+<rect x="940" y="760" width="140" height="70" rx="8" fill="#F1ECF7" stroke="#6B4E99" stroke-width="1.2"/>
+<text x="1010.0" y="781.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#1F2328">Volumes</text>
+<text x="1010.0" y="797.0" font-size="12" text-anchor="middle" fill="#4A525C">persistants :</text>
+<text x="1010.0" y="813.0" font-size="12" text-anchor="middle" fill="#4A525C">files RabbitMQ</text>
+<rect x="40" y="860" width="1330" height="135" rx="8" fill="#FFFFFF" stroke="#9AA3AE" stroke-width="1"/>
+<text x="50" y="880.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1F2328">Scénario expliqué à l’oral : le nœud 1 tombe en panne</text>
+<text x="50" y="896.0" font-size="12" text-anchor="start" fill="#4A525C">1. Le kubelet du nœud 1 ne donne plus signe de vie : au bout de 40 s, le controller manager marque le nœud indisponible et ses pods « non prêts ».</text>
+<text x="50" y="912.0" font-size="12" text-anchor="start" fill="#4A525C">2. Le Service retire aussitôt ces pods de la répartition : les requêtes vont au pod site du nœud 2.</text>
+<text x="50" y="928.0" font-size="12" text-anchor="start" fill="#4A525C">3. Après le délai de tolérance (5 min par défaut, réglable), le controller manager recrée dans etcd les pods manquants.</text>
+<text x="50" y="944.0" font-size="12" text-anchor="start" fill="#4A525C">4. Le scheduler leur choisit le nœud 3, qui a de la place ; son kubelet les démarre et les sondes vérifient qu’ils répondent.</text>
+<text x="50" y="960.0" font-size="12" text-anchor="start" fill="#4A525C">5. Les pods prêts rejoignent le Service. Côté hébergeur, la réparation automatique remplace la machine du nœud 1.</text>
+<text x="50" y="976.0" font-size="12" text-anchor="start" fill="#4A525C">Simple plantage de l’app (démo 2) : le kubelet redémarre le conteneur sur place, et l’autre réplique sert les requêtes : aucune requête perdue.</text>
+<path d="M230 130 L255 130 L255 145 L280 145" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M230 230 L255 230 L255 170 L280 170" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M460 145 L500 145" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M300 190 L300 370" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M210 795 L250 795" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M480 795 L520 795" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M635 760 L635 745 L215 745 L215 680" fill="none" stroke="#5B6470" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="366.1" y="736.0" width="117.8" height="16" fill="#FFFFFF"/>
+<text x="425.0" y="748.0" font-size="11" text-anchor="middle" fill="#4A525C">vers les pods site</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozZGY5MjRmMC04YjJmLTQ0YmMtOGJmYy1kMTI3NWYwYmY0OGYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAi7tcvo5uHHUSz9uJAJb+MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNjRkZjg3NS00ZmFjLTQxNDktYjJmNC1mY2M2YzI0MzU2OGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo7m+pEk8HxM3M2eRfdFWbOAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggK+w1a9E/0vD0iXM7a5M+oeGsjH3hXxWIsTzVlQN31rOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHi1nXD8IIZUj20C2GLQtnUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIIIz60EvuByKrn5Sv84HLTnMIBTe8xG12qpxZf6aNoQZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUDMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNkZjkyNGYwLThiMmYtNDRiYy04YmZjLWQxMjc1ZjBiZjQ4Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmVkNGEzYmYzLWU3YjMtNDc2My05OGRmLTBmNGM1N2ExMDdkN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAr7DVr0T/S8PSJcztrkz6h4ayMfeFfFYixPNWVA3fWs6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUd9Uinp9BeM9Bijr6qsPSFozJZRz7bSzduwNBVKm3D2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGZ/32Eak+xeq/k/92FNZFMzJljzRK8f21hpuvxoaK+x0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNg5MNBHxLhlfT/e3B9L5biduZYDG5GTi63xn06tl9h0SA81x3DJJvwSvthhNCIGxpXtqFUsN9gyxgVpNvsScww=</c2pa:manifest></metadata></svg>

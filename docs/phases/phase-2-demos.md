@@ -1,29 +1,29 @@
 # Phase 2 · Démos CI/CD et déploiement (11 janvier → 16 février)
 
-Point de contrôle : séance du **17 février**. Les deux démos doivent tourner de bout en bout.
-À suivre pendant la phase : cours INFAL77 (supervision et observabilité, 11-12 janv.) et INFAL245 (transformation DevSecOps, 14-15 janv.), utiles pour le monitoring et la sécurité.
-
-## Décision à prendre en premier
-
-- [ ] **Où tourne Coolify pour la démo ?** Un petit serveur hébergé en Europe (GitHub peut le joindre, déploiement automatique possible) **ou** un runner GitHub Actions installé sur le Mac d’Alex (gratuit, mais tout dépend de ce poste). Sans l’un des deux, GitHub Actions ne peut pas déclencher le déploiement sur notre Coolify local.
+**Terminée et validée à trois le 8 décembre 2026**, en avance sur le planning.
+Point de contrôle prévu : séance du **17 février**.
 
 ## Démo 1 · GitHub Actions contre GitLab CI (Alex, avec Romain)
 
-- [x] Pipeline GitHub Actions écrit : installation, tests, secrets, analyse statique, dépendances, construction et scan de l’image (Alex) — à faire tourner
-- [x] Publication de l’image et déploiement sur Kind dans le pipeline, sur `main` (Alex) — à faire tourner
-- [x] Le même pipeline sous GitLab CI, sans le déploiement Kind (Alex) — à faire tourner
-- [x] Types de tests placés dans le pipeline et reliés aux attributs qualité (Alex) — [tests-dans-le-pipeline.md](../05-ci-cd/tests-dans-le-pipeline.md)
-- [ ] Remplir la [grille de comparaison](../05-ci-cd/comparaison-github-actions-gitlab-ci.md) avec ce qu’on observe : hébergement en Europe, sécurité intégrée, coût quand l’entreprise grandit (Alex, Romain)
-- [ ] Ajouter les tests d’accessibilité et de charge au pipeline (Alex)
-
-À garder en tête : GitHub stocke par défaut les données aux États-Unis, la résidence UE n’existe que dans l’offre Enterprise Cloud payante ; GitLab peut être auto-hébergé gratuitement en France et intègre SAST et détection de secrets dès l’offre gratuite. Si GitHub Actions reste le choix, il faut un plan de montée en charge (runners auto-hébergés, puis offre avec résidence UE).
+- [x] Pipeline GitHub Actions : qualité (Biome), tests, secrets (Gitleaks), analyse statique (Semgrep), dépendances (npm audit), construction et scan de l’image (Trivy), publication GHCR (Alex)
+- [x] Déploiement sur Kind dans le pipeline, test de fumée et test de bout en bout troc → RabbitMQ → worker → notification (Alex)
+- [x] Déploiement automatique sur Coolify par le runner auto-hébergé du Mac d’Alex (Alex)
+- [x] Le même pipeline sous GitLab CI : qualité, tests, SAST, détection de secrets, construction et scan de l’image (Alex)
+- [x] Types de tests placés dans le pipeline et reliés aux attributs qualité (Alex) : [tests-dans-le-pipeline.md](../05-ci-cd/tests-dans-le-pipeline.md)
+- [x] [Grille de comparaison](../05-ci-cd/comparaison-github-actions-gitlab-ci.md) remplie (Alex, Romain)
+- [x] Hooks du poste : Lefthook, Biome, Gitleaks ([ADR-0002](../adr/0002-lefthook-et-biome.md))
+- [ ] Ajouter les tests d’accessibilité et de charge au pipeline (Alex) : reporté en phase 3
 
 ## Démo 2 · Coolify contre Kubernetes (Loris, Romain)
 
-- [ ] Déploiement de la même image sur Coolify (Loris) et sur Kind depuis le pipeline (Romain)
-- [ ] Mesures pour la [grille de comparaison](../04-plateformes/grille-comparaison-coolify-kubernetes.md) : mise en route, nouvelle version, retour arrière, montée en charge, auto-réparation, haute dispo, sécurité, supervision, compétences, coût (Loris, Romain)
-- [ ] Scénario de démo minuté : supprimer un pod en direct, monter à 4 réplicas, revenir à la version précédente (Romain) ; push puis redéploiement et retour arrière sur Coolify (Loris)
+- [x] Déploiement de la même image sur Coolify et sur Kind depuis le pipeline
+- [x] Mesures : [grille de comparaison](../04-plateformes/grille-comparaison-coolify-kubernetes.md) et [mesures brutes](../04-plateformes/mesures), script [`mesures-demo2.sh`](../../scripts/mesures-demo2.sh)
+- [ ] Scénario de démo minuté : supprimer un pod en direct, passer de 2 à 6 réplicas, revenir à la version précédente ; push puis redéploiement sur Coolify (Loris, Romain) : reporté en phase 4
 
 ## Décisions
 
-_(à compléter)_
+- **Où tourne Coolify** : dans une VM Multipass du Mac d’Alex, déployé par un runner GitHub Actions installé sur ce Mac.
+- **CI/CD** : on garde les deux pipelines. GitHub Actions aujourd’hui, GitLab CI auto-hébergé en Europe quand l’entreprise grandit ([ADR-0001](../adr/0001-github-actions-et-coolify.md)).
+- **Plateforme** : Kubernetes managé en Europe dès la V1, avec le recrutement d’un DevOps ; Coolify reste l’environnement de démo et de recette ([ADR-0003](../adr/0003-kubernetes-des-la-v1-et-architecture.md)).
+- **Architecture** : monolithe modulaire, worker séparé, RabbitMQ comme bus d’événements ([ADR-0003](../adr/0003-kubernetes-des-la-v1-et-architecture.md)).
+- **Poste de démo** : toutes les démos tournent sur le Mac d’Alex. Le groupe y travaille directement ; chacun garde ses livrables dans ce dépôt.
